@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pretext Shrinkwrap Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Chat Bubble <span>Shrinkwrap</span></h1>
+      <p>
+        CSS <code>fit-content</code> can't find the tightest width for a multi-line text block.
+        <a href="https://github.com/chenglou/pretext" target="_blank">Pretext</a> can.
+        Compare the two columns below and see where CSS wastes pixels.
+      </p>
+      <div class="hero-links">
+        <a href="https://github.com/chenglou/pretext" target="_blank">
+          GitHub Repo
+        </a>
+        <a href="https://chenglou.me/pretext/" target="_blank">
+          Live Demos
+        </a>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span>Messages</span>
+        <span class="stat-value" id="msg-count">...</span>
+      </div>
+      <div class="stat">
+        <span>Total CSS waste</span>
+        <span class="stat-value waste-value" id="total-waste">...</span>
+      </div>
+      <div class="stat">
+        <span>Avg waste / bubble</span>
+        <span class="stat-value waste-value" id="avg-waste">...</span>
+      </div>
+      <div class="stat">
+        <span>Pretext waste</span>
+        <span class="stat-value zero-value">0px</span>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column">
+        <div class="column-header">
+          <span class="tag tag-css">CSS</span>
+          width: fit-content
+        </div>
+        <div class="messages" id="css-messages"></div>
+      </div>
+      <div class="column">
+        <div class="column-header">
+          <span class="tag tag-pretext">Pretext</span>
+          walkLineRanges shrinkwrap
+        </div>
+        <div class="messages" id="pretext-messages"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Built with <a href="https://github.com/chenglou/pretext" target="_blank">@chenglou/pretext</a>
+      &middot; Powered by <a href="https://vite.dev" target="_blank">Vite</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
